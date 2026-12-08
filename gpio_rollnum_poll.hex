@@ -1,0 +1,8 @@
+# Smart ControlSoC C Test Preloaded MMIO Trace (from sw/gpio_rollnum_poll.c)
+# Target Roll Number: 735_179 -> 0x00735179
+# Format: <OP: W=Write, R=Read, P=PollUntilMatch> <ADDR_HEX> <DATA_HEX>
+W 40002008 00000000
+W 4000200C 00000000
+W 40002080 FFFFFFFF
+P 40002100 00735179
+R 40002100 00735179

@@ -1,0 +1,122 @@
+Magic 271485
+Revision Verdi_U-2023.03-SP1
+
+viewPort 0 25 1600 733 260 110
+openDirFile -d / "" "/home/student/179/Smart_Motor_Control_SoC/smart_controlsoc.fsdb"
+signalSpacing 4
+zoom 0.000000 20515000.000000
+cursor 0.000000
+marker 0.000000
+curSTATUS ByChange
+
+addGroup "1. Clock & Reset"
+activeDirFile "" "/home/student/179/Smart_Motor_Control_SoC/smart_controlsoc.fsdb"
+addSignal -h 16 /tb_smart_controlsoc_top/sys_clk
+addSignal -h 16 /tb_smart_controlsoc_top/sys_rst_n
+addSignal -h 16 /tb_smart_controlsoc_top/cpu_boot_en
+
+addGroup "2. RISC-V VeeR EL2 Core"
+addSignal -h 16 /tb_smart_controlsoc_top/cpu_trace_valid_o
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/cpu_trace_pc_o[31:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/cpu_trace_insn_o[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/cpu_inst/ifu_axi_arvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/cpu_inst/ifu_axi_arready
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/cpu_inst/ifu_axi_araddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/cpu_inst/ifu_axi_rvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/cpu_inst/lsu_axi_awaddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/cpu_inst/lsu_axi_awvalid
+
+addGroup "3. IMEM (Port M00 + IFU Port A, 0x0000_0000)"
+addSignal -h 16 /tb_smart_controlsoc_top/dut/imem_ip_inst/ifu_axi_arvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/ifu_axi_araddr[31:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/ifu_axi_rdata[63:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_awaddr[31:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_wdata[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_bvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_arvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_araddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_rvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/imem_ip_inst/s_axi_rdata[31:0]
+
+addGroup "4. DMEM (Port M01, 0x1000_0000)"
+addSignal -h 16 /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_awaddr[31:0]
+addSignal -h 16 -UNSIGNED -BIN /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_wstrb[3:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_wdata[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_bvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_arvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_araddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_rvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/dmem_ip_inst/s_axi_rdata[31:0]
+
+addGroup "5. AXI Crossbar (2x8) & 64-to-32 Bridge"
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/s00_axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/system_interconnect/s00_axi_awaddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/s01_axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/system_interconnect/s01_axi_awaddr[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m00_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m01_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m02_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m03_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m04_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m05_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m06_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/system_interconnect/m07_axi_awvalid
+
+addGroup "6. UART IP (Port M02, 0x4000_0000)"
+addSignal -h 16 /tb_smart_controlsoc_top/uart_tx_o
+addSignal -h 16 /tb_smart_controlsoc_top/uart_rx_i
+addSignal -h 16 /tb_smart_controlsoc_top/dut/uart_ip_inst/read_interrupt_o
+addSignal -h 16 /tb_smart_controlsoc_top/dut/uart_ip_inst/tx_fifo_push_int
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/uart_ip_inst/rx_fifo_data_out_int[7:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/uart_ip_inst/axi_awvalid_i
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/uart_ip_inst/axi_awaddr_i[4:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/uart_ip_inst/axi_wdata_i[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/uart_ip_inst/axi_arvalid_i
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/uart_ip_inst/axi_rdata_o[31:0]
+
+addGroup "7. GPIO IP (Port M03, 0x4000_2000)"
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/gpio_io[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/gpio_ip_inst/gpio_irq_o
+addSignal -h 16 /tb_smart_controlsoc_top/dut/gpio_ip_inst/axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/gpio_ip_inst/axi_awaddr[31:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/gpio_ip_inst/axi_wdata[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/gpio_ip_inst/axi_arvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/gpio_ip_inst/axi_rdata[31:0]
+
+addGroup "8. 64-bit Hardware Timer IP (Port M04, 0x4000_4000)"
+addSignal -h 16 /tb_smart_controlsoc_top/dut/timer_ip_inst/ctrl_active
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/timer_ip_inst/mtime_q[63:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/timer_ip_inst/mtimecmp_q[63:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/timer_ip_inst/timer_irq_o
+addSignal -h 16 /tb_smart_controlsoc_top/dut/timer_ip_inst/axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/timer_ip_inst/axi_awaddr[31:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/timer_ip_inst/axi_wdata[31:0]
+
+addGroup "9. SPI Master IP (Port M05, 0x4000_6000)"
+addSignal -h 16 /tb_smart_controlsoc_top/spi_cs_n_o
+addSignal -h 16 /tb_smart_controlsoc_top/spi_clk_o
+addSignal -h 16 /tb_smart_controlsoc_top/spi_mosi_o
+addSignal -h 16 /tb_smart_controlsoc_top/spi_miso_i
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/spi_ip_inst/spi_tx_fifo_data[7:0]
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/spi_ip_inst/spi_rx_fifo_data[7:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/spi_ip_inst/axi_awvalid_i
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/spi_ip_inst/axi_wdata_i[31:0]
+
+addGroup "10. 7-Segment Display IP (Port M06, 0x4000_8000)"
+addSignal -h 16 /tb_smart_controlsoc_top/dut/seven_seg_ip_inst/disp_en
+addSignal -h 16 -UNSIGNED -DEC /tb_smart_controlsoc_top/dut/seven_seg_ip_inst/digit_idx[1:0]
+addSignal -h 16 -UNSIGNED -BIN /tb_smart_controlsoc_top/seven_seg_an_o[3:0]
+addSignal -h 16 -UNSIGNED -BIN /tb_smart_controlsoc_top/seven_seg_o[6:0]
+addSignal -h 16 /tb_smart_controlsoc_top/seven_seg_dp_o
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/seven_seg_ip_inst/seg_data_reg[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/seven_seg_ip_inst/axi_awvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/seven_seg_ip_inst/axi_wdata[31:0]
+
+addGroup "11. PWM Generator IP (Port M07, 0x4000_A000)"
+addSignal -h 16 /tb_smart_controlsoc_top/pwm_out_o
+addSignal -h 16 /tb_smart_controlsoc_top/dut/pwm_ip_inst/s00_axi_awvalid
+addSignal -h 16 /tb_smart_controlsoc_top/dut/pwm_ip_inst/s00_axi_wvalid
+addSignal -h 16 -UNSIGNED -HEX /tb_smart_controlsoc_top/dut/pwm_ip_inst/s00_axi_wdata[31:0]
+addSignal -h 16 /tb_smart_controlsoc_top/dut/pwm_ip_inst/s00_axi_bvalid
