@@ -1,0 +1,4 @@
+Signal,Direction,Width,Description
+uart_rx_i,input,1,External UART serial RX line driven by host/UART VIP driver (idle HIGH)
+uart_tx_o,output,1,External UART serial TX line driven by DUT UART controller (8N1)
+uart_irq_o,output,1,UART RX data ready / TX interrupt output to VeeR PIC & VIP monitor

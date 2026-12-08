@@ -1,0 +1,10 @@
+Signal,Direction,Width,Description
+cpu_boot_en_i,input,1,Enables VeeR EL2 fetch from IMEM (1=CPU S00 active; 0=External S01 test mode)
+ext_axi_aw*,input/output,32/12,External AXI4 Master write address channel routed to Crossbar S01
+ext_axi_w*,input/output,32/4,External AXI4 Master write data channel with byte strobes (WSTRB)
+ext_axi_b*,output/input,12/2,External AXI4 Master write response channel (BRESP/BID)
+ext_axi_ar*,input/output,32/12,External AXI4 Master read address channel routed to Crossbar S01
+ext_axi_r*,output/input,32/12,External AXI4 Master read data channel (RDATA/RRESP/RLAST)
+cpu_trace_valid_o,output,1,VeeR EL2 retired instruction commit valid indicator
+cpu_trace_pc_o,output,32,VeeR EL2 retired instruction program counter (PC)
+cpu_trace_insn_o,output,32,VeeR EL2 retired 32-bit instruction word

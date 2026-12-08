@@ -1,0 +1,2 @@
+Signal,Direction,Width,Description
+timer_irq_o,output,1,64-bit Timer mtime >= mtimecmp compare-match interrupt output to VeeR PIC

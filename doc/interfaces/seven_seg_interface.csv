@@ -1,0 +1,4 @@
+Signal,Direction,Width,Description
+seven_seg_o,output,7,Active-HIGH 7-segment pattern {g f e d c b a}
+seven_seg_dp_o,output,1,Decimal point output
+seven_seg_an_o,output,4,Active-HIGH one-hot 4-digit anode/digit select

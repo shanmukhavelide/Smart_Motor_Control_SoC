@@ -1,0 +1,3 @@
+Signal,Direction,Width,Description
+gpio_io,inout,32,32-bit bidirectional tri-state GPIO pad bus (Hall inputs / fault / status outputs)
+gpio_irq_o,output,1,Aggregated rising/falling edge-triggered GPIO interrupt output to VeeR PIC

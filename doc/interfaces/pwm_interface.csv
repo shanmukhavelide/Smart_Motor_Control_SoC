@@ -1,0 +1,2 @@
+Signal,Direction,Width,Description
+pwm_out_o,output,1,8-bit programmable duty-cycle PWM gate drive output (256-cycle period)
